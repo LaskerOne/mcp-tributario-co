@@ -1,0 +1,30 @@
+name: Calidad
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  calidad:
+    name: Formato, build y pruebas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - run: dotnet restore
+
+      # Falla si el código no sigue .editorconfig, en vez de dejarlo para la revisión.
+      - run: dotnet format --verify-no-changes --no-restore
+
+      # TreatWarningsAsErrors está en Directory.Build.props: un aviso rompe el build.
+      - run: dotnet build --no-restore -c Release
+
+      - run: dotnet test --no-build -c Release --collect:"XPlat Code Coverage"

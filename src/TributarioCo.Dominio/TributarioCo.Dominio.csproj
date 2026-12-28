@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Cálculo puro: sin red, sin reloj del sistema, sin dependencias. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="TributarioCo.Pruebas" />
+  </ItemGroup>
+</Project>

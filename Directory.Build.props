@@ -1,0 +1,12 @@
+<Project>
+  <!-- Reglas comunes a todos los proyectos: que un aviso del compilador frene
+       el build en vez de acumularse, y que el análisis de nulos sea obligatorio. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+</Project>
