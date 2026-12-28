@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TributarioCo.Dominio/TributarioCo.Dominio.csproj" />
+    <Project Path="src/TributarioCo.Servidor/TributarioCo.Servidor.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TributarioCo.Pruebas/TributarioCo.Pruebas.csproj" />
+  </Folder>
+</Solution>
